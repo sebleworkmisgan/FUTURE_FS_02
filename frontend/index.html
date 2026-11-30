@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="LeadFlow CRM Dashboard - Manage customer leads and follow-ups.">
+
+    <title>LeadFlow | CRM Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Main Application -->
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>LeadFlow<span>.</span></h2>
+            </div>
+
+            <nav class="navigation" aria-label="Main navigation">
+
+                <a href="#dashboard" class="nav-link active">
+                    Dashboard
+                </a>
+
+                <a href="#leads-section" class="nav-link">
+                    All Leads
+                </a>
+
+                <a href="#follow-ups" class="nav-link">
+                    Follow-ups
+                </a>
+
+                <a href="#settings" class="nav-link">
+                    Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" id="logout-btn">
+                    Logout
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <h2>Dashboard</h2>
+
+                <div class="admin-profile">
+                    <span>Admin</span>
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-content">
+
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+
+                    <h1>Welcome back, Admin!</h1>
+
+                    <p>
+                        Here's what's happening with your leads today.
+                    </p>
+
+                </div>
+
+
+                <!-- Statistics -->
+                <section class="stats-container" aria-label="Lead statistics">
+
+                    <div class="stat-card">
+                        <h3>Total Leads</h3>
+                        <p id="total-leads">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>New Leads</h3>
+                        <p id="new-leads">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Contacted</h3>
+                        <p id="contacted-leads">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Converted</h3>
+                        <p id="converted-leads">0</p>
+                    </div>
+
+                </section>
+
+
+                <!-- Leads Section -->
+                <section class="leads-section" id="leads-section">
+
+                    <!-- Section Header -->
+                    <div class="section-header">
+
+                        <h2>Recent Leads</h2>
+
+                        <button type="button" id="add-lead-btn">
+                            + Add Lead
+                        </button>
+
+                    </div>
+
+
+                    <!-- Search and Filter -->
+                    <div class="leads-controls">
+
+                        <input
+                            type="search"
+                            id="lead-search"
+                            placeholder="Search by name or email..."
+                            aria-label="Search leads"
+                        >
+
+                        <select
+                            id="status-filter"
+                            aria-label="Filter leads by status"
+                        >
+
+                            <option value="All">All Statuses</option>
+                            <option value="New">New</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="Converted">Converted</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Leads Table -->
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Source</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Follow-up</th>
+                                    <th scope="col">Date Added</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="leads-table-body">
+
+                                <!-- JavaScript will insert leads here -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Follow-ups Section -->
+                <section class="follow-ups-section" id="follow-ups">
+
+                    <div class="section-header">
+                        <h2>Upcoming Follow-ups</h2>
+                    </div>
+
+                    <div id="upcoming-follow-ups">
+
+                        <!-- JavaScript will display upcoming follow-ups here -->
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- ADD LEAD MODAL -->
+    <!-- ================================= -->
+
+    <div
+        class="modal"
+        id="lead-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lead-modal-title"
+        aria-hidden="true"
+    >
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="lead-modal-title">Add New Lead</h2>
+
+                <button
+                    type="button"
+                    id="close-modal"
+                    aria-label="Close add lead form"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="lead-form">
+
+                <div class="form-group">
+
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter phone number"
+                        autocomplete="tel"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="company">Company</label>
+
+                    <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        placeholder="Enter company name"
+                        autocomplete="organization"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="source">Lead Source</label>
+
+                    <select id="source" name="source" required>
+
+                        <option value="">Select source</option>
+                        <option value="Website">Website</option>
+                        <option value="Social Media">Social Media</option>
+                        <option value="Referral">Referral</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="status">Lead Status</label>
+
+                    <select id="status" name="status" required>
+
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Converted">Converted</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button type="submit">
+                        Save Lead
+                    </button>
+
+                    <button type="button" id="cancel-modal">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- EDIT LEAD MODAL -->
+    <!-- ================================= -->
+
+    <div
+        class="modal"
+        id="edit-lead-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-lead-title"
+        aria-hidden="true"
+    >
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="edit-lead-title">Edit Lead</h2>
+
+                <button
+                    type="button"
+                    id="close-edit-modal"
+                    aria-label="Close edit lead form"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="edit-lead-form">
+
+                <!-- JavaScript will store the lead ID here -->
+
+                <input
+                    type="hidden"
+                    id="edit-lead-id"
+                    name="leadId"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="edit-name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="edit-name"
+                        name="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="edit-email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="edit-email"
+                        name="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="edit-phone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="edit-phone"
+                        name="phone"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="edit-company">Company</label>
+
+                    <input
+                        type="text"
+                        id="edit-company"
+                        name="company"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="edit-source">Lead Source</label>
+
+                    <select id="edit-source" name="source" required>
+
+                        <option value="Website">Website</option>
+                        <option value="Social Media">Social Media</option>
+                        <option value="Referral">Referral</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="edit-status">Lead Status</label>
+
+                    <select id="edit-status" name="status" required>
+
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Converted">Converted</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button type="submit">
+                        Update Lead
+                    </button>
+
+                    <button type="button" id="cancel-edit-modal">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- FOLLOW-UP NOTES MODAL -->
+    <!-- ================================= -->
+
+    <div
+        class="modal"
+        id="notes-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="notes-modal-title"
+        aria-hidden="true"
+    >
+
+        <div class="modal-content notes-modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="notes-modal-title">
+                        Follow-up Notes
+                    </h2>
+
+                    <p id="notes-lead-name">
+                        Customer name
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="close-notes-modal"
+                    aria-label="Close follow-up notes"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+
+            <!-- Lead Information -->
+            <section class="notes-lead-info">
+
+                <h3>Lead Information</h3>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="notes-lead-email">-</span>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <span id="notes-lead-phone">-</span>
+                </p>
+
+                <p>
+                    <strong>Company:</strong>
+                    <span id="notes-lead-company">-</span>
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span id="notes-lead-status">-</span>
+                </p>
+
+            </section>
+
+
+            <!-- Previous Notes -->
+            <section class="notes-history-section">
+
+                <h3>Interaction History</h3>
+
+                <div id="notes-history">
+
+                    <!-- JavaScript will insert previous notes here -->
+
+                </div>
+
+            </section>
+
+
+            <!-- New Note Form -->
+            <form id="notes-form">
+
+                <h3>Add New Note</h3>
+
+                <input
+                    type="hidden"
+                    id="notes-lead-id"
+                    name="leadId"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="note-content">
+                        Note Description
+                    </label>
+
+                    <textarea
+                        id="note-content"
+                        name="content"
+                        rows="4"
+                        placeholder="Write details about your interaction..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="next-follow-up">
+                        Next Follow-up Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="next-follow-up"
+                        name="nextFollowUp"
+                    >
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button type="submit">
+                        Save Note
+                    </button>
+
+                    <button type="button" id="cancel-notes-modal">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- SETTINGS SECTION -->
+    <!-- ================================= -->
+
+    <section id="settings" hidden>
+
+        <h2>Settings</h2>
+
+        <p>Account settings will be implemented later.</p>
+
+    </section>
+
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
